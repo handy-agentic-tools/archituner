@@ -1,0 +1,22 @@
+  #treemap { max-width: 100%; height: auto; }
+  #treemap .region { cursor: pointer; }
+  #treemap .region rect { rx: var(--radius-s); }
+  #treemap .region text { font-size: var(--type-small); fill: var(--ink); pointer-events: none; }
+  #treemap .region text.meta, #treemap .region tspan.meta { font-size: var(--type-micro); fill: var(--ink-muted); }
+  #treemap .region.dir > rect { fill: none; stroke: var(--rule-strong); stroke-width: var(--stroke-hair); }
+  #treemap .region.dir > text.dirname { font-size: var(--type-micro); fill: var(--ink-muted); }
+  #treemap .region.claimed rect { fill: var(--surface-sunken); stroke: var(--surface); stroke-width: var(--stroke-hair); }
+  #treemap .region.unclaimed rect { fill: var(--unclaimed); stroke: var(--surface); stroke-width: var(--stroke-hair); }
+  #treemap .region.unclaimed text, #treemap .region.unclaimed text.meta { fill: var(--surface); }
+  #treemap .region.moved rect { stroke: var(--surface); stroke-width: var(--stroke-hair); }
+  #treemap .region.moved text.meta { fill: var(--ink); }
+  #treemap .region.moved.improved rect  { fill: var(--change-improved); }
+  #treemap .region.moved.unchanged rect { fill: var(--change-unchanged); }
+  #treemap .region.moved.regressed rect { fill: var(--change-regressed); }
+  #treemap .region.moved.dropped rect   { fill: var(--surface-sunken); }
+  __B__ A region answers the pointer as a shape, not as a button: its edge
+     becomes a line in the strong rule at the node's own weight, and the rule
+     stands before the selection's so a held region keeps the selection's own
+     outline under the pointer as well. */
+  #treemap .region:hover > rect { stroke: var(--rule-strong); stroke-width: var(--stroke-node); }
+  #treemap .region.sel > rect { stroke: var(--selected); stroke-width: var(--stroke-selection); }

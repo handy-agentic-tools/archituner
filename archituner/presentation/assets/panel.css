@@ -1,0 +1,26 @@
+  #detail .block { display: grid; gap: var(--step-2); }
+  #detail .head { display: flex; flex-wrap: wrap; gap: var(--step-1) var(--step-3); align-items: baseline; }
+  #detail .head .label { color: var(--ink-muted); }
+  #detail .bar { height: var(--step-3); background: var(--surface-sunken); border: var(--hair) solid var(--rule); }
+  #detail .bar > span { display: block; height: 100%; background: var(--state-convergence); }
+  #detail svg { display: block; max-width: 100%; height: auto; }
+  #detail svg text { font-family: var(--mono); font-size: var(--type-dense); fill: var(--ink); }
+  #detail svg .box { fill: var(--surface); stroke: var(--rule-strong); stroke-width: var(--hair); rx: var(--radius-s); }
+  #detail svg .ln { stroke: var(--rule-strong); stroke-width: var(--hair); fill: none; }
+  #detail .small, #detail .hint { color: var(--ink-muted); font-size: var(--type-small); }
+  #detail .hint { border-top: var(--hair) solid var(--rule); padding-top: var(--step-3); }
+  __B__ The card the files tab draws is one row per file on a grid that wraps
+     a path however long it grew, the counts right-aligned in the context
+     ink. A row the panel lists because a figure, a region or that card
+     counts it answers the pointer where it sits: the hand over it, and on
+     hover the row lifts to the raised ground - the boxed controls' one
+     hover, spent as a band behind the row rather than as a box. */
+  #detail .flist { list-style: none; margin: 0; padding: 0; }
+  #detail .flist li { display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--step-3);
+    padding: var(--step-1) 0; border-bottom: var(--hair) solid var(--rule);
+    font-size: var(--type-dense); }
+  #detail .flist li span.p { overflow-wrap: anywhere; }
+  #detail .flist li span.n { color: var(--ink-muted); text-align: right; }
+  #detail li[data-pair], #detail li[data-file] { cursor: pointer; }
+  #detail li[data-pair]:hover, #detail li[data-file]:hover { background: var(--surface-raised); }

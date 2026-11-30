@@ -167,9 +167,12 @@ def test_the_json_order_keeps_the_dependency_order_it_has_today():
     assert proc.returncode in (0, 1), (proc.returncode, proc.stdout,
                                        proc.stderr)
     document = json.loads(proc.stdout)
-    assert document["order"] == TOPOLOGICAL, ("issue 338: the boundary is "
-        "the display order alone, so the JSON order must stay the "
-        "dependency order: ", TOPOLOGICAL, document["order"])
+    assert (document["order"], payload_of()["order"]) == (TOPOLOGICAL,
+                                                          TOPOLOGICAL), (
+        "issue 338: the JSON order must stay the dependency order, and "
+        "issue 342: the page payload's order must carry that same "
+        "dependency order, not the stack's display order: ",
+        document["order"], payload_of()["order"])
 
 
 if __name__ == "__main__":

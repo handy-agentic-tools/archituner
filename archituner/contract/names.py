@@ -6,9 +6,14 @@ def parent_of(name):
     return head if dot else None
 
 
-def non_sibling_pair(src, tgt, layers):
-    return src in layers and tgt in layers \
-        and parent_of(src) != parent_of(tgt)
+def span_fault(src, tgt, layers):
+    if tgt == "*":
+        tgt = src
+    if src not in layers or tgt not in layers:
+        return "a layer the contract does not declare"
+    if parent_of(src) != parent_of(tgt):
+        return "a non-sibling pair"
+    return None
 
 
 def refuse_undeclared_ancestors(layers):

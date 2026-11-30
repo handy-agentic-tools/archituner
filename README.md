@@ -43,7 +43,7 @@ supervisor checks the build against it.
    archituner ARCHITECTURE.md
    ```
 
-   It lists every place your code breaks the plan, with the fix. Nothing printed and exit 0 means the build follows the plan. For the whole picture run `archituner ARCHITECTURE.md --report`.
+   It lists every place your code breaks the plan, with the fix. `no divergence` and exit 0 mean the build follows the plan. For the whole picture run `archituner ARCHITECTURE.md --report`.
 
 ## What it does
 
@@ -226,7 +226,7 @@ dependencies:
 
 Every limit is optional, and overrides per floor go under `limits:` as `overrides:`, each line naming the limit, the floor, the new value and the reason, for example ``- "cognitive `cli`: 20 - argv to intent to exit code, almost no decisions"``.
 
-archituner checks the plan too: it refuses a plan that leaves a pair undecided, the check fails on a glob that matches nothing, and `--report` names any forbidden pair no Boundaries line explains.
+archituner checks the plan too: it refuses a plan that leaves a pair undecided, the check fails on a glob that matches nothing, and `--report` names any forbidden pair no Boundaries line explains, and any Boundaries line that names a floor the plan does not declare.
 
 </details>
 
@@ -235,7 +235,7 @@ archituner checks the plan too: it refuses a plan that leaves a pair undecided, 
 
 | Command | Output |
 | --- | --- |
-| `archituner ARCHITECTURE.md` | the check: every deviation, limit breach and plan finding, each deviation with its fix; exit 1 on any |
+| `archituner ARCHITECTURE.md` | the check: every deviation, limit breach, glob that matches nothing and source file that no floor claims beside claimed code, each deviation with its fix; exit 1 on any, otherwise `no divergence` and exit 0 |
 | `--report` (`--format md`) | the whole reading in the terminal, or as Markdown for a pull request comment |
 | `-o <file>` | the whole reading as one self-contained page, plus the counts on stdout |
 | `--json` | the whole reading as one JSON document, for an agent or a script: per floor what it uses and what uses it (`uses`, `used_by`), how many steps it sits from the program's entry point (`chain`), and the longest chain of imports (`shape.longest_chain`, e.g. `cli -> run -> conformance -> vocabulary`) |
@@ -278,7 +278,7 @@ cp -R archituner/agents-skills/skills/* ~/.agents/skills/
 - The stack's arrows enter at the band's edge, so a sublayer's entry dock stands before its indented box by one indent step; a future issue moves the docks with the indent.
 - A `package_root` with several segments (`src/pkg`, `a/b`) is matched by its last segment: an absolute import such as `from pkg.model import X` resolves, an import by the full dotted path (`from a.b.model import X`) does not, and relative imports reach the package either way.
 - It supervises the floors, what rests on what, and the limits. It does not replace tests or code review.
-- Version 0.2.1. The plan's format may still change.
+- Version 0.2.2. The plan's format may still change.
 
 </details>
 
@@ -299,6 +299,16 @@ python3 -m venv .venv
 The last line is archituner supervising its own code.
 
 </details>
+
+## Q&A
+
+**Does archituner enforce a layered architecture?**
+
+Not strictly. It enforces whatever structure your `ARCHITECTURE.md` declares: the floors (layers: which files belong to which) and which dependencies between them are allowed or forbidden. Classic layering is the common case, but hexagonal, side-by-side modules that must not depend on each other, or any other set of allowed and forbidden dependencies work the same way. It checks the real import statements in your Python code. It reports a divergence (an import the plan forbids), an absence (a dependency the plan allows that nobody built) and unclaimed files (on no floor). The check, `archituner ARCHITECTURE.md`, fails on a divergence, a limit breach or a Python file no floor claims beside claimed code, so CI can stop on it; an absence is reported and does not fail it. The plan is the target; the code is judged against it, never the other way round.
+
+**Is archituner only for projects without a framework?**
+
+No. The plan maps files to floors by path, so a Django, FastAPI or Flask project works the same way. You write the framework's conventions as floors and rules, for example "views never import the database floor directly". archituner reads the import statements in your files: the framework's own packages are not judged, and a module that a framework wires up by a name in a string is invisible to it. Today it reads Python only; other languages (PHP, JavaScript, ...) are not supported.
 
 ## What comes next
 

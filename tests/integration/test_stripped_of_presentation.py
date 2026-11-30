@@ -65,9 +65,10 @@ def stripped(home):
 
 def drive(root, contract, *args):
     env = dict(os.environ, PYTHONPATH=root)
-    return subprocess.run([sys.executable, "-m", "archituner", contract,
-                           *args], cwd=os.path.dirname(contract), env=env,
-                          capture_output=True, text=True, timeout=120)
+    return subprocess.run([sys.executable, "-S", "-m", "archituner",
+                           contract, *args], cwd=os.path.dirname(contract),
+                          env=env, capture_output=True, text=True,
+                          timeout=120)
 
 
 def without_page_numbers(document):
