@@ -41,10 +41,9 @@ def drive():
 
 def test_the_views_module_sits_within_its_limits():
     one, two = drive(), drive()
-    assert (one.returncode, one.stdout) == (two.returncode, two.stdout), \
+    assert ((one.returncode, one.stdout) == (two.returncode, two.stdout)
+            == (0, 'no divergence\n')), \
         (one.returncode, two.returncode, one.stdout, one.stderr)
-    assert one.returncode == 0, (one.returncode, one.stdout, one.stderr)
-    assert one.stdout.splitlines() == ['no divergence'], one.stdout
 
 
 def test_the_views_write_no_value_into_their_markup_without_the_escape():
@@ -77,6 +76,33 @@ def test_the_views_open_no_view_with_a_sentence():
 def test_the_shape_view_is_gone_from_the_script():
     flat = flat_of(SCRIPT)
     assert 'function drawShape' not in flat, 'the shape view still draws'
+
+
+FLAT = flat_of(SCRIPT)
+HEADER_ROW = re.search(r"<table id='matrix'>(?:<thead>)?<tr>(.*?)</tr>",
+                       FLAT).group(1)
+ROW_HEADER = re.search(r'"<tr><th[^>]*>', FLAT)
+COLUMN_CLASSES = set(re.findall(r"class=['\"][^'\"]+", HEADER_ROW))
+SHEET = open(os.path.join(REPO, 'archituner/presentation/assets/rules.css'),
+             encoding='utf-8').read()
+
+
+def test_each_column_header_carries_its_full_name_in_a_title():
+    assert re.search(r"title=[\\'\"]*\s*\+\s*esc\(t\)\s*\+\s*[\\'\"]*>",
+                     HEADER_ROW), (
+        'no column header carries a title attribute holding the full '
+        'layer name, so the full layer name never reaches the hover: '
+        + HEADER_ROW)
+
+
+def test_the_column_headers_are_marked_apart_from_the_row_headers():
+    marks = ['<thead' in FLAT, 'first-child' in SHEET]
+    marks.extend(c not in ROW_HEADER.group(0) for c in COLUMN_CLASSES)
+    assert any(marks), (
+        'the top row is marked apart from the row headers by none of a '
+        'class of its own, a thead or a first-child selector in the sheet, '
+        'so no rule can write the column headers vertically and spare the '
+        'row headers: ' + HEADER_ROW)
 
 
 if __name__ == '__main__':

@@ -19,7 +19,7 @@ GEOMETRY = (
      "5fee3a9d42be83a5af83de9ae54ebab3b6a6bdf8225f3b8a819ee6ebfb8cfd94"))
 LADDER = {"hair": "1", "step-1": "2", "step-2": "4", "step-3": "8",
           "step-4": "12", "type-micro": "10", "type-dense": "12",
-          "type-small": "11", "type-body": "13", "cell-h": "22",
+          "type-small": "11", "type-body": "13",
           "cell": "26", "main-w": "560", "panel-w": "320",
           "search-w": "260", "number-w": "45.5", "line": "19.5",
           "track-wide": "1.04", "stroke-hair": "1", "stroke-mark": "1.5",

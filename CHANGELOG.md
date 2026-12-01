@@ -2,8 +2,15 @@
 
 ## Unreleased
 
-- A sibling project's contract that vanishes or cannot be read no longer crashes `--check`; it is treated as no sibling.
-- The sibling scan no longer crashes `--check` on a sibling whose files cannot be read, or whose contract or `.gitignore` cannot be decoded: such a sibling is treated as not there, and the siblings beside it still contribute.
+## 0.2.2 - 2026-11-28
+
+A patch release: the check names more undeclared layers, the matrix keeps its squares, and the page's style and script ship as files.
+
+- Style and script no longer live as strings in Python modules: each sheet and script the page and the rejection page carry is a .css or .js file under `archituner/presentation/assets/`, read at build time and shipped with the package, so the artifact stays self-contained while its style and script are text their own tools can check; the rendered page is unchanged, byte for byte apart from the shape measures of the modules themselves.
+- `--report` names a Boundaries line whose layer the contract does not declare, in either direction, and its edge is not drawn; before, such a line went unmentioned and its edge was drawn.
+- `--report` names a Boundaries line with a star for its target (`ghost -> *`) whose layer before the star the contract does not declare, and its edges are not drawn; before, such a line drew its edges without checking that layer name.
+- Every cell of the pair matrix is the same square, whatever the length of the layer names: a column header no longer widens its column - it reads vertically in a band of its own that grows to fit the whole layer name - and a row name stays on one line, so neither a long nor a wrapping name can stretch a cell.
+- The `architecture-audit` skill runs before every release: the Architect roasts the release branch's ARCHITECTURE.md as procedure 2 specifies it, every spawned agent given a clean context, before the Publisher prepares the release, the findings land in the release PR as a list the owner sees whole, and the run reports the contract's lines and bytes against a budget of 500 lines and 36 KB that the owner judges and no check enforces.
 
 ## 0.2.1 - 2026-11-18
 

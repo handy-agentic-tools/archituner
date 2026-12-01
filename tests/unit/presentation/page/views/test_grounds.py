@@ -31,7 +31,7 @@ GROUND_FLAT = (
          '-u__; --step-1: __light-step-1__; --step-2: __light-step-2__; --step'
          '-3: __light-step-3__; --step-4: __light-step-4__; --hair: __light-ha'
          'ir__; --type-micro: __light-type-micro__; --type-dense: __light-type'
-         '-dense__; --cell-h: __light-cell-h__; --main-w: __light-main-w__; --'
+         '-dense__; --main-w: __light-main-w__; --'
          'panel-w: __light-panel-w__; --search-w: __light-search-w__; --number'
          '-w: __light-number-w__; --type-small: __light-type-small__; --type-b'
          'ody: __light-type-body__; --cell: __light-cell__; --mono: __light-mo'

@@ -37,7 +37,6 @@ LIGHT = {
     "type-micro": "calc(var(--u) * 10)",
     "type-dense": "calc(var(--u) * 12)",
 
-    "cell-h": "calc(var(--u) * 22)",
     "main-w": "calc(var(--u) * 560)",
     "panel-w": "calc(var(--u) * 320)",
     "search-w": "calc(var(--u) * 260)",

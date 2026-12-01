@@ -1,4 +1,4 @@
-# covers: archituner/presentation/page/**
+# covers: archituner/presentation/page/** archituner/presentation/assets/**
 import glob
 import os
 import re
@@ -6,13 +6,15 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))
 PAGE = os.path.join(ROOT, "archituner", "presentation", "page")
+ASSETS = os.path.join(ROOT, "archituner", "presentation", "assets")
 
 CLOSEST = re.compile(r"closest\(([^)]*)\)")
 ATTRIBUTE = re.compile(r"\[data-([a-z][a-z0-9-]*)\]")
 
-TEXTS = [open(os.path.join(PAGE, name), encoding="utf-8").read()
-         for name in sorted(glob.glob(os.path.join("**", "*.py"),
-                                      root_dir=PAGE, recursive=True))]
+NAMES = sorted(glob.glob(os.path.join(PAGE, "**", "*.py"), recursive=True)
+               + glob.glob(os.path.join(ASSETS, "*.js"))
+               + glob.glob(os.path.join(ASSETS, "*.css")))
+TEXTS = [open(name, encoding="utf-8").read() for name in NAMES]
 SHEET = "".join(TEXTS)
 
 DELEGATION = {

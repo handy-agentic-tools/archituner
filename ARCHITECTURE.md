@@ -431,7 +431,6 @@ naming:
 - Reviewer judgement, and it is most of the words here: both `naming` rules, every line under `## Invariants`, and every Responsibility and Rationale cell. **No tool reads them**, and none is claimed to.
 - Machine-checked as well: an unclaimed source file in governed territory - one that lies in a directory holding a claimed file, that imports a claimed file, or that a claimed file imports - fails `--check`, and its remedy is a claim, never an `ignore`.
 - Not claimed, deliberately: the project's own documents, and anything the repository's `.gitignore` excludes.
-- Also not claimed: a derivation script the product does not ship, whose output a test pins; it lies outside governed territory and imports nothing of the tool.
 - Out of scope: what may block and who owns a thread. The generator is a batch run that holds no thread of its own, and the rendered artifact's own responsiveness is a budget measured in interactions.
 - What a `forbid` edge means is that no **import** crosses it, which is narrower than the boundary it names: an edge is also crossed when a layer is handed an object of another and calls through it, when a routine is written a second time rather than imported, and when a stage does the next one's work inline instead of returning a value. Those are the reviewer's.
 

@@ -1,0 +1,55 @@
+  __B__ Walk row 7: the stack is the view that opens and is drawn as the main
+     view. It draws at its own natural size, the width and height of its own
+     stage asked on the tag itself, so a wide screen shows the drawing one to
+     one and its labels hold the size their token declares rather than being
+     scaled to the column down to a size no one reads. */
+  #stack .node rect { fill: var(--surface); stroke: var(--rule-strong); rx: var(--radius-m); }
+  #stack .node text { font-size: var(--type-dense); fill: var(--ink); }
+  __B__ The header row names the columns once for the whole stack: the labels
+     wear the muted ink of a zero or a dash, and the dense type - the floor no
+     label on the page drops below, the small type a wide screen's privilege
+     that the phone's dress already answered. */
+  #stack text.head { font-size: var(--type-dense); fill: var(--ink-muted); }
+  #stack .node text.dim { fill: var(--ink-muted); }
+  __B__ A divider is a hairline in the rule the page already draws its lines in,
+     so four cells read as one box carrying numbers, not four boxes that touch. */
+  #stack .node line { stroke: var(--rule); stroke-width: var(--hair); }
+  #stack .node.vacant rect { fill: var(--surface-sunken); stroke-dasharray: var(--dash-vacant); }
+  #stack .node.improved rect { fill: var(--change-improved); }
+  #stack .node.unchanged rect { fill: var(--change-unchanged); }
+  #stack .node.regressed rect { fill: var(--change-regressed); }
+  #stack .node.dropped rect { fill: var(--surface-sunken); }
+  __B__ Muted ink is a colour for the page's own ground, not for an outcome fill:
+     it drops to 2.7:1 on the regressed one, so a muted value on a box that says
+     what moved goes back to the full ink; a vacant box's sunken ground is the
+     page's own and keeps the muted dress. */
+  #stack .node:not(.vacant).improved text.dim,
+  #stack .node:not(.vacant).unchanged text.dim,
+  #stack .node:not(.vacant).regressed text.dim,
+  #stack .node:not(.vacant).dropped text.dim { fill: var(--ink); }
+  #stack .node.sel rect { stroke: var(--selected); stroke-width: var(--stroke-node); }
+  #stack .node.sel text:first-of-type { font-weight: bold; }
+  #stack .node, #stack .wire { cursor: pointer; }
+  __B__ A wire is one right-angled path per drawn pair, dressed per pair as the
+     arcs it replaces were: the state's own colour, the absence's dash, the
+     divergence's weight, the selection's width, and the aside faded beside a
+     held layer. */
+  #stack .wire path { fill: none; stroke-width: var(--stroke-mark); }
+  #stack .wire.convergence path { stroke: var(--state-convergence); }
+  #stack .wire.absence path { stroke: var(--state-absence); stroke-dasharray: var(--dash-absence); }
+  #stack .wire.divergence path { stroke: var(--state-divergence); stroke-width: var(--stroke-emphasis); }
+  #stack .wire.improved path { stroke: var(--change-improved); stroke-width: var(--stroke-emphasis); }
+  #stack .wire.unchanged path { stroke: var(--change-unchanged); }
+  #stack .wire.regressed path { stroke: var(--change-regressed); stroke-width: var(--stroke-emphasis); }
+  #stack .wire.dropped path { stroke: var(--rule); stroke-dasharray: var(--dash-dropped); }
+  #stack .wire.sel path { stroke: var(--selected); stroke-width: var(--stroke-selection); }
+  #stack .wire.aside { opacity: var(--fade-aside); }
+  __B__ The mark a hue-blind reader reads instead: the state's own glyph on the
+     wire's own lane, at the dense size on every width, haloed in the page's
+     ground so it reads over a hop it stands beside. */
+  #stack .wire text { font-size: var(--type-dense); fill: var(--ink); cursor: pointer; paint-order: stroke; stroke: var(--surface); stroke-width: calc(var(--u) * 3); }
+  __B__ Hover answers in the drawing's own material - weight, bold - never
+     a button's dress. */
+  #stack .node:hover rect { stroke-width: var(--stroke-node); }
+  #stack .wire:hover path { stroke-width: var(--stroke-selection); }
+  #stack .wire text:hover { font-weight: bold; }
