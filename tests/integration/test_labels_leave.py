@@ -86,8 +86,8 @@ GONE = (
 KEPT = (
     "CONFORMS: no forbidden pair realised",
     "data-reset='1'>show everything</button>",
-    "since the stored baseline",
-    " file(s) since the stored baseline",
+    "since the snapshot",
+    " file(s) since the snapshot",
     "class='tally'",
     "in no comparison",
     "aria-label='",

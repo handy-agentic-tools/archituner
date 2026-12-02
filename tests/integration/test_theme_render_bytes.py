@@ -10,8 +10,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))
 
 PAYLOAD = "const DATA = "
-DIGEST = "464d52741fcc42310ff609fc0c6815393eaa0f1a8c1f5fe91a24b74e4999a44d"
-BYTES = 91661
+DIGEST = "feda62b4fc9b853f3d0d5388fc8184345d65d16959e0a59c68a4ade73ae94943"
+BYTES = 101107
 
 REPORT_DIGEST = "ad40ff0e3728b6ca3eb611f2142083a8040b4a7653b65cd2f0181d02b5511683"
 REPORT_BYTES = 806

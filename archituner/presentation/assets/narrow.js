@@ -85,12 +85,16 @@ function drawColumn() {
     const layer = DATA.layers.find(l => l.name === n.name);
     const vacant = layer.files.length === 0;
     const move = changing() ? LAYER_MOVE[n.name] : null;
+    __L__ A box says only its layer's own last name segment: its indented
+    __L__ place under the parent already says whose child it is, and the
+    __L__ group's title carries the full dotted name to the hover.
     nodes += "<g class='node" + (sel("layer", n.name) ? " sel" : "") + (vacant ? " vacant" : "")
       + (move ? " " + move : "") + "' data-layer='" + esc(n.name) + "'>"
+      + "<title>" + esc(n.name) + "</title>"
       + "<rect x='" + n.x + "' y='" + n.y + "' width='" + n.width
       + "' height='" + n.height + "'/>"
       + "<text x='" + (n.x + g.inset) + "' y='" + (n.y + g.name_base) + "'>"
-      + (move ? MOVED[move] + " " : "") + esc(n.name) + "</text>";
+      + (move ? MOVED[move] + " " : "") + esc(n.name.split(".").pop()) + "</text>";
     const vals = [layer.files.length, layer.uses.length, layer.used_by.length,
                   layer.chain === null ? "–" : layer.chain];
     vals.forEach((v, k) => {

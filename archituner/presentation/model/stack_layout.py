@@ -1,3 +1,4 @@
+from archituner.presentation.model.layout import NAME_MIN
 from archituner.presentation.model.layout import stack_geometry
 from archituner.presentation.model.layout import UNIT
 from archituner.presentation.model.stack_rows import depth_of
@@ -9,6 +10,13 @@ NUDGE = UNIT * 0.5
 INDENT = UNIT * 12
 HEADER_Y = UNIT * 10
 IN, OUT = UNIT * 1, -UNIT * 1
+NAME_KEEP = NAME_MIN + INSET
+NAME_ADVANCE = UNIT * 7.2
+
+
+def give():
+    geometry = stack_geometry()
+    return geometry["node_w"] - geometry["cell"] * 4 - NAME_KEEP
 
 
 def bands_of(pairs, wide):

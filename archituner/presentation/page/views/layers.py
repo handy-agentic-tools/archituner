@@ -1,4 +1,8 @@
-from archituner.presentation.model.stack_layout import INSET, NUDGE
+from archituner.presentation.model.layout import PANEL_MIN
+from archituner.presentation.model.stack_layout import give
+from archituner.presentation.model.stack_layout import INSET
+from archituner.presentation.model.stack_layout import NAME_ADVANCE
+from archituner.presentation.model.stack_layout import NUDGE
 from archituner.presentation.model.stack_wires import DROP
 from archituner.theme import MARKS
 
@@ -24,7 +28,10 @@ def script():
             .replace("__L__", "/" + "/")
             .replace("__INSET__", f"{INSET}")
             .replace("__DROP__", f"{DROP}")
-            .replace("__NUDGE__", f"{NUDGE}"))
+            .replace("__NUDGE__", f"{NUDGE}")
+            .replace("__PANEL_MIN__", f"{PANEL_MIN}")
+            .replace("__GIVE__", f"{give()}")
+            .replace("__ADVANCE__", f"{NAME_ADVANCE}"))
 
 
 ARROW = ("<marker id='%s' markerUnits='userSpaceOnUse' markerWidth='6' "

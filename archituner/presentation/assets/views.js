@@ -67,7 +67,7 @@ function figureMembers(kind, id) {
   // them and the reader can go on to any one of them. The pair figures went
   // with the view that drew them; a count that opens nothing has no button.
   if (kind === "fmove")
-    return {title: id + " since the stored baseline",
+    return {title: id + " since the snapshot",
             files: DATA.files.filter(f => CHANGE.files[f.path] === id).map(f => f.path)};
   if (kind === "fdropped")
     return {title: "in no comparison",
@@ -86,10 +86,11 @@ function drawHint() {
     : "Click a box to see that layer.";
 }
 
-function draw() {
-  $("#nav").innerHTML = views.map(v =>
-    "<button class='" + (v === current ? "active" : "") + "' data-view='" + esc(v) + "'>"
-    + esc(v) + "</button>").join("");
+function drawView() {
+  // The view's seat, drawn on its own and drawn by every path that changes
+  // what stands in it: the selection, the filters and the reading all pass
+  // through the one drawing below, so a change made anywhere lands the same
+  // drawing everywhere.
   const empty = emptyState();
   // The layers view draws the phone's column under the width threshold the
   // stylesheet keys the phone dress on: one reading, one figure per width,
@@ -97,6 +98,13 @@ function draw() {
   $("#view").innerHTML = empty || {matrix: drawMatrix,
     layers: PHONE.matches ? drawColumn : drawLayers,
     coverage: drawCov}[current]();
+}
+
+function draw() {
+  $("#nav").innerHTML = views.map(v =>
+    "<button class='" + (v === current ? "active" : "") + "' data-view='" + esc(v) + "'>"
+    + esc(v) + "</button>").join("");
+  drawView();
   drawTree();
   verdict();
   drawReading();
@@ -107,3 +115,16 @@ function draw() {
   drawDetail();
 }
 
+// The seat's own resize redraws the view alone. The panel's handle widens
+// the panel beside the drawing and the seat gives up the room, so the drag
+// reaches the drawing here: the stack re-cuts itself by the width the
+// handle took, never to the room the seat leaves, and the window moves the
+// page the same way. Neither changes what any other region holds - the
+// nav, the legend, the panel answer none of them - so neither pays for
+// their redraw. The drawing replaces the seat's content and never the
+// seat's own width, so the observer that fired once comes to rest. Asked
+// only where a page opens: a script that reads the page without running it
+// has no observer to wait on, and the drawing keeps the width it was laid
+// out at.
+if (globalThis.ResizeObserver)
+  new ResizeObserver(() => drawView()).observe($("#view"));

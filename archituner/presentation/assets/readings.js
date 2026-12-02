@@ -95,21 +95,14 @@ function verdict() {
 }
 
 function drawReading() {
-  // The toggle. With no baseline stored it still says so and still names the
-  // command that writes one, because an empty diff would read as "nothing
-  // moved", which is the one thing it does not mean. The line naming what a
+  // The toggle. It is not drawn at all without a snapshot: there is no second
+  // reading to switch to, and the page opens on now. The line naming what a
   // change is measured against, and the count of pairs dropped from it, left
   // with the other large labels and are the Help's to carry now.
-  // The contract's name, run from its own directory: the page carries no path,
-  // because a rendered page travels and a path stops meaning anything when it does.
-  const command = "python3 -m archituner " + DATA.contract + " --baseline";
-  const off = r => r === "change" && !CHANGE;
-  $("#reading").innerHTML = ["state", "change"].map(r =>
-    "<button class='" + (r === reading ? "on" : "") + "' data-reading='" + esc(r) + "'"
-    + (off(r) ? " aria-disabled='true' title='no baseline is stored for this contract, "
-       + "so there is nothing to compare this run against. Write one with " + esc(command)
-       + " from the directory that holds the contract, then render again.'" : "")
-    + ">" + esc(r) + " reading"
-    + (off(r) ? " · no baseline stored" : "") + "</button>").join("");
+  if (!CHANGE) return;
+  $("#reading").innerHTML = [["state", "now"], ["change", "what changed"]]
+    .map(([r, word]) =>
+    "<button class='" + (r === reading ? "on" : "") + "' data-reading='" + esc(r)
+    + "'>" + word + "</button>").join("");
 }
 
