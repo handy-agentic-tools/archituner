@@ -108,4 +108,77 @@ document.addEventListener("keydown", e => {
   draw();
 });
 
+// --- the panel's width -------------------------------------------------------
+// The handle on the panel's left edge sets how wide the panel stands beside
+// the drawing, by drag or by the arrow keys, and nothing else on the page
+// does. It listens on itself and never on the document, so the keys it
+// answers are the keys the handle itself holds: arrows typed in the search
+// field move the caret and resize nothing. The width is written as the
+// panel's own token on the root element, in the units the page measures in,
+// so the stylesheet's one declaration spends it and the grounds and the
+// phone dress answer it the way they answer the default. The bounds are the
+// page's own geometry: the floor is the width the page opens at, and the cap
+// leaves the main column its basis - the number the phone's threshold also
+// keys on - so a wide panel never pushes the drawing under the stage it was
+// opened for. None of those numbers is spelled here; they ride the splice
+// from the model the way the drawing's geometry rides the payload.
+const HANDLE = $("#panel-handle");
+const ROOT = document.documentElement;
+let panelW = __PANEL_MIN__;
+const panelCap = () => Math.max(__PANEL_MIN__, window.innerWidth - __MAIN_BASIS__);
+const setPanelW = w => {
+  panelW = Math.min(Math.max(w, __PANEL_MIN__), panelCap());
+  if (ROOT && ROOT.style)
+    ROOT.style.setProperty("--panel-w", "calc(var(--u) * " + panelW + ")");
+};
+const keepPanelW = () => {
+  // Kept in this browser and applied at the next open. Storage that refuses -
+  // absent, disabled, or throwing on the read or on the write - is a default
+  // width rather than an error on the page: the try answers the write here
+  // and the read below alike, and a width that was not kept is still the
+  // width the reader chose for this open.
+  try { localStorage.setItem("panel-width", String(panelW)); } catch (e) {}
+};
+try {
+  const kept = parseFloat(localStorage.getItem("panel-width"));
+  if (Number.isFinite(kept)) setPanelW(kept);
+} catch (e) {}
+// Wired only where a page opens: a script that reads the page without
+// running it hands out elements with no listeners and no root style, and the
+// handle is inert there. At rest nothing is written either - no width was
+// kept and none was dragged - so the page keeps the look its token declares
+// until the reader chooses one.
+if (HANDLE && HANDLE.addEventListener) {
+  // The drag measures from where the pointer went down rather than where the
+  // edge sits, so a grab that lands a little inside the strip still moves the
+  // edge by exactly the distance travelled. Capture keeps the moves coming to
+  // the handle once the drag has begun - over the drawing, over text - and
+  // the drag's end is the one place the choice is kept: while it is held
+  // nothing is stored, so a page closed mid-drag opens at the width it was
+  // opened at, not at one it was on the way to.
+  let grabAt = null, grabFrom = 0;
+  const letGo = () => {
+    if (grabAt === null) return;
+    grabAt = null;
+    keepPanelW();
+  };
+  HANDLE.addEventListener("pointerdown", e => {
+    grabAt = e.clientX;
+    grabFrom = panelW;
+    HANDLE.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  HANDLE.addEventListener("pointermove", e => {
+    if (grabAt !== null) setPanelW(grabFrom + grabAt - e.clientX);
+  });
+  HANDLE.addEventListener("pointerup", letGo);
+  HANDLE.addEventListener("pointercancel", letGo);
+  HANDLE.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    setPanelW(panelW + (e.key === "ArrowLeft" ? __PANEL_STEP__ : -__PANEL_STEP__));
+    e.preventDefault();
+    keepPanelW();
+  });
+}
+
 draw();

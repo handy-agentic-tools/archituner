@@ -57,7 +57,7 @@ function fileTallies() {
   const one = (kind, id, mark, n, what) =>
     "<button class='tally' data-figure='" + esc(kind + ":" + id) + "' title='" + esc(what)
     + "'>" + esc(mark) + " " + esc(n) + "</button>";
-  const since = " file(s) since the stored baseline";
+  const since = " file(s) since the snapshot";
   const nowhere = DATA.files.filter(f => !(f.path in CHANGE.files)).length;
   __L__ The fourth figure keeps its words, and it is the only one that may. The
   __L__ three above are keys of the legend, which is where their marks are named;

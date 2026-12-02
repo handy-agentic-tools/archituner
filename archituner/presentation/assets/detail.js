@@ -33,7 +33,7 @@ function drawDetail() {
     n.innerHTML = esc(p.source) + " → " + esc(p.target);
     d.innerHTML = (move
        ? "<p><b>" + MOVED[move] + " " + move + "</b> " + (move === "dropped"
-          ? "" : "since the stored baseline") + "</p>"
+          ? "" : "since the snapshot") + "</p>"
        : "<p><b>" + esc(p.state) + "</b> (" + esc(p.kind) + ")</p>")
       + (p.reason ? "<p>" + esc(p.reason) + "</p>" : "")
       + (p.imports.length ? "<h2>realised by</h2><ul>" + p.imports.map(i =>
@@ -50,7 +50,7 @@ function drawDetail() {
     const l = DATA.layers.find(x => x.name === selection.id);
     n.innerHTML = esc(l.name);
     d.innerHTML = (changing() ? "<p><b>" + MOVED[LAYER_MOVE[l.name]] + " " + LAYER_MOVE[l.name]
-         + "</b> across its own pairs since the stored baseline</p>" : "")
+         + "</b> across its own pairs since the snapshot</p>" : "")
       + "<p class='count'>" + l.globs.join("<br>") + "</p>"
       + (l.responsibility ? "<p><b>Responsibility.</b> " + esc(l.responsibility) + "</p>" : "<p class='count'>no Layers table row</p>")
       + (l.rationale ? "<p><b>Rationale.</b> " + esc(l.rationale) + "</p>" : "")
@@ -83,7 +83,7 @@ function drawDetail() {
     n.innerHTML = esc(f.path);
     d.innerHTML = (changing() ? "<p><b>" + MOVED[fileMove(f)] + " " + fileMove(f) + "</b> "
          + (fileMove(f) === "dropped" || relocation(f.path)
-            ? "" : "since the stored baseline") + "</p>" : "")
+            ? "" : "since the snapshot") + "</p>" : "")
       + "<p>layer: " + (f.layer ? esc(f.layer) : "<span class='unclaimed'>unclaimed</span>") + "</p>"
       + "<h2>imports</h2><ul>" + (f.imports.map(i => "<li>" + esc(i.module)
         + " <span class='count'>" + (i.layer ? esc(i.layer) : "unclaimed") + "</span></li>").join("") || "<li class='count'>nothing inside the tree</li>") + "</ul>"

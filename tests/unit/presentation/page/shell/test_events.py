@@ -49,7 +49,24 @@ SCRIPT_FLAT = (
          't.value; $("#results").innerHTML = hits(); }); document.addEventListener("ke'
          'ydown", e => { if (e.key !== "Escape") return; if (e.target && e.target.id ='
          '== "search" && e.target.value) { query = ""; e.target.value = ""; $("#result'
-         's").innerHTML = ""; return; } selection = null; draw(); }); draw();')
+         's").innerHTML = ""; return; } selection = null; draw(); }); const HANDLE = $'
+         '("#panel-handle"); const ROOT = document.documentElement; let panelW = 320; '
+         'const panelCap = () => Math.max(320, window.innerWidth - 560); const setPane'
+         'lW = w => { panelW = Math.min(Math.max(w, 320), panelCap()); if (ROOT && ROO'
+         'T.style) ROOT.style.setProperty("--panel-w", "calc(var(--u) * " + panelW + "'
+         ')"); }; const keepPanelW = () => { try { localStorage.setItem("panel-width",'
+         ' String(panelW)); } catch (e) {} }; try { const kept = parseFloat(localStora'
+         'ge.getItem("panel-width")); if (Number.isFinite(kept)) setPanelW(kept); } ca'
+         'tch (e) {} if (HANDLE && HANDLE.addEventListener) { let grabAt = null, grabF'
+         'rom = 0; const letGo = () => { if (grabAt === null) return; grabAt = null; k'
+         'eepPanelW(); }; HANDLE.addEventListener("pointerdown", e => { grabAt = e.cli'
+         'entX; grabFrom = panelW; HANDLE.setPointerCapture(e.pointerId); e.preventDef'
+         'ault(); }); HANDLE.addEventListener("pointermove", e => { if (grabAt !== nul'
+         'l) setPanelW(grabFrom + grabAt - e.clientX); }); HANDLE.addEventListener("po'
+         'interup", letGo); HANDLE.addEventListener("pointercancel", letGo); HANDLE.ad'
+         'dEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "Arr'
+         'owRight") return; setPanelW(panelW + (e.key === "ArrowLeft" ? 16 : -16)); e.'
+         'preventDefault(); keepPanelW(); }); } draw();')
 
 
 def test_the_events_text_holds_byte_for_byte():

@@ -17,7 +17,7 @@ BODY = r"""</style>
   <div id="cmd"></div>
   <div id="view"></div>
 </div>
-<div id="detail"><div id="panel-head"><h2 id="panel-name">Whole project</h2><button data-close='1' aria-label='close the panel'>✕</button></div><div id="panel-tabs" role="tablist"></div><div id="panel-body"></div></div>
+<div id="detail"><div id="panel-handle" role="separator" aria-orientation="vertical" tabindex="0" aria-label="panel width" title="panel width"></div><div id="panel-head"><h2 id="panel-name">Whole project</h2><button data-close='1' aria-label='close the panel'>✕</button></div><div id="panel-tabs" role="tablist"></div><div id="panel-body"></div></div>
 <script>
 """
 

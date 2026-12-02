@@ -8,9 +8,9 @@ The shell carries the tree's own name - a directory name, never a path, because 
 
 Every colour and dimension on the page is declared once as a token, and every dimension computes from one base unit: a pixel at the default font size, following the reader's font-size preference, shrinking on a narrow viewport and never growing.
 
-The reading toggle switches the one set of views between two readings, never both on screen at once. The state reading marks each pair with what it is; the change reading marks it with what it did since the stored baseline.
+The reading toggle switches the one set of views between two readings, never both on screen at once. Its buttons read now and what changed: the state reading marks each pair with what it is; the change reading marks it with what it did since the snapshot.
 
-The change reading needs a baseline stored beside the contract. With none stored the toggle says so and names the command that writes one - ``python3 -m archituner <contract> --baseline``, restated secondhand here; the invocation's one home is `architect-cli`.
+The change reading needs a snapshot stored beside the contract, written by ``python3 -m archituner <contract> --baseline`` - restated secondhand here; the invocation's one home is `architect-cli`. With none stored the toggle is not on the page at all, and the page opens on now.
 
 The legend is the filter for the mark axis: one key per state in the state reading, one per outcome in the change reading - and, where pairs stood in no comparison, a not-compared key beside them - each carrying its count and isolating its mark on a click. A click on the isolated key restores all.
 
@@ -26,7 +26,7 @@ No view opens with a sentence stating its question: the sentences left the page 
 
 | View | What it draws |
 |---|---|
-| layers | the stack the page opens on, dependency order top to bottom - where the program starts above the foundations - drawn at its natural size: the stage's own width and height are asked on the tag, so a wide screen shows the drawing one to one and its labels hold the size their token declares. On the wide page permitted edges run left, solid where realised and dashed where nothing realises them; realised forbidden edges run right, in a band the stage draws only when there is one, so a divergence is found by position; a pair in silence - forbidden, realised by nothing - draws no wire at all, so only the pairs where something happens get one. Each box carries its file count, the layers it uses, the layers it is used by, and its chain - the links from the chain-0 layer; a muted header row above names the four cells once - files, uses, used by, chain - and a layer with no files draws a sunken, dashed box |
+| layers | the stack the page opens on, dependency order top to bottom - where the program starts above the foundations - drawn at its natural size: the stage's own width and height are asked on the tag, so a wide screen shows the drawing one to one and its labels hold the size their token declares. Widening the panel beside it narrows the stack rather than covering its numbers: the name column gives up the room, a name that no longer fits is cut with an ellipsis and carries its whole self on the hover, and past the name column's floor the drawing scrolls sideways as before. On the wide page permitted edges run left, solid where realised and dashed where nothing realises them; realised forbidden edges run right, in a band the stage draws only when there is one, so a divergence is found by position; a pair in silence - forbidden, realised by nothing - draws no wire at all, so only the pairs where something happens get one. Each box carries its file count, the layers it uses, the layers it is used by, and its chain - the links from the chain-0 layer; a muted header row above names the four cells once - files, uses, used by, chain - and a layer with no files draws a sunken, dashed box |
 | matrix | rows import columns; a cell is the pair's state, or its move in the change reading; the diagonal and the pairs the payload leaves undecided stand empty |
 | coverage | the treemap: nested directory regions, area by file count, what no layer claims standing in the accent; every region selects, and in the change reading each region takes the worst move among its files |
 
@@ -59,6 +59,8 @@ It answers with up to eight hits - where more matched, a compact label beside th
 ## What the panel holds
 
 On the wide page the panel stands open beside the views; nothing on the page opens or closes it. At rest its name is the whole project's, its body one of two cards chosen by the tab strip beneath the name.
+
+The panel's width is the reader's. A handle stands on the panel's left edge, labelled `panel width`: dragging it widens or narrows the panel, and the arrow keys do the same in steps of sixteen units while the handle holds the focus - it is focusable, wears the page's one focus ring, and the pointer over it takes the resize cursor. The width never falls below the one the page opens at nor past the room that keeps the main column its own basis; the browser remembers the choice and the page opens at it again, while storage that fails or is absent leaves the default and raises nothing. The narrow page carries no handle, and at rest - nothing dragged, nothing kept - the page looks as it did.
 
 A selection replaces both with its own name and its own detail, and every path to a selection does the same.
 

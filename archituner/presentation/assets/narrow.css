@@ -24,6 +24,11 @@
       border-top: var(--step-1) solid var(--rule); }
     #detail[data-sheet] { position: fixed; left: 0; right: 0; bottom: 0;
       max-height: calc(var(--u) * 300); overflow: auto; background: var(--surface); }
+    __B__ A phone has no panel beside the drawing to widen: the page is one
+     column and the panel spans it, so the wide page's handle would promise a
+     drag that has no room. The dress drops it whole - a hidden control owns
+     no affordance - and the panel below keeps the width it came with. */
+    #panel-handle { display: none; }
     __B__ The raised sheet leaves the flow, and the height it held under the
      drawing leaves with it: the page would end under the last box, and a
      box picked low on the column could no longer be scrolled clear of the

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.3 - 2026-12-02
+
+A patch release for the page: a sublayer's box shows its own name, the reading toggle reads now and what changed, and the panel's width follows a drag handle.
+
+- A sublayer's box in the stack and the phone column shows only its own last name, with the full dotted name in its hover title; a top-level layer's box is unchanged, and only the label changes - the click, the search, the panel and the matrix still carry the full name.
+- The reading toggle's buttons read now and what changed; with no snapshot stored the toggle is not on the page at all - no dimmed button, no tooltip, no "no baseline stored" - and the page opens on now; "since the stored baseline" becomes "since the snapshot" on the pair, layer and file panels and the coverage view, while the `--baseline` flag, the JSON and the terminal report keep the word baseline.
+- The panel's width is the reader's: a handle on the panel's left edge widens or narrows it by drag or with the arrow keys while the handle holds focus, between the width the page opens at and the room that keeps the main column its own basis; the width chosen stays in this browser and the page opens at it again, storage that fails or is absent leaves the default without an error, the narrow page carries no handle, and the page at rest looks as it did. Widening the panel narrows the layers stack beside it rather than covering its numbers: the stack gives up exactly the room the panel gained over the width the page opens at, never more, so a page nobody has widened keeps its natural stack, sideways scroll and all, whatever width its window leaves; the four number columns, the wire bands and every margin keep their widths while the boxes' name column gives up that room, a name that no longer fits is cut with an ellipsis and carries its whole self on the hover, the divergence band and the header row ride left with the boxes' right edge, and the drawing is re-cut, never scaled - down to the name column's floor, past which the drawing scrolls sideways as before. The coverage treemap already scaled to its column and is unchanged; the pair matrix cannot narrow - its squares are the token they are and its names sit on one line - and keeps the sideways scroll it had.
+
 ## 0.2.2 - 2026-11-28
 
 A patch release: the check names more undeclared layers, the matrix keeps its squares, and the page's style and script ship as files.

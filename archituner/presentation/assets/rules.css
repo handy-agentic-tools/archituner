@@ -11,8 +11,11 @@
      panel keeps its fixed width - and the wrap on the page lets the panel fall
      below the main column on a narrow screen rather than clip. What the panel
      draws is the panel view's own sheet, carried in beside this one; the seat
-     it draws into is the shell's markup. */
+     it draws into is the shell's markup, and the seat is the handle's anchor:
+     positioned here, so the width's strip - dressed in the panel's own sheet,
+     carried in below - stands on the panel's left edge. */
   #detail { flex: 0 0 var(--panel-w); max-width: 100%; overflow: auto;
+    position: relative;
     border-left: var(--step-1) solid var(--rule); padding: var(--step-4); }
 __PANEL_STYLE__
   /* uispec, "The command bar": one row, closed at rest and opened by the control
@@ -150,13 +153,6 @@ __COVERAGE_STYLE__
   button.key:hover, button.hit:hover, #reading button:hover, #ask button:hover,
   #panel-tabs button:hover, button.tally:hover { background: var(--surface-raised); }
   #reading button.on, #ask button.on { font-weight: bold; text-decoration: underline; }
-  /* Marked disabled rather than `disabled`: walk row 5 hangs the explanation on
-     this button's tooltip, and chromium paints no tooltip over an actually
-     disabled control and gives the keyboard no way to reach it either. The
-     handler already refuses the switch when no baseline is stored, so the
-     attribute was saying a second time what the code says once. */
-  #reading button[aria-disabled] { color: var(--ink-muted); background: var(--surface-sunken);
-    cursor: not-allowed; }
   #provenance { color: var(--ink-muted); font-size: var(--type-small);
     margin: var(--step-2) 0; }
   #provenance code { background: var(--surface-sunken); padding: 0 var(--step-1); }

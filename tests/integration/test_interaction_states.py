@@ -170,8 +170,8 @@ def test_every_command_answers_hover_and_focus():
     assert carries(bodies_of(pairs,
                              lambda selector: ".layerbox:hover" in selector),
                    "var(--rule-strong)"), "no hover on .layerbox"
-    gated = bodies_of(pairs, lambda selector: "aria-disabled" in selector)
-    assert carries(gated, "cursor: not-allowed"), gated
+    assert not bodies_of(pairs, lambda selector: "aria-disabled" in selector), \
+        "a reading button still has a disabled look"
     assert not list(filter(DISABLED_HOVER.search,
                            map(operator.itemgetter(0), pairs))), \
         "the disabled control hovers"

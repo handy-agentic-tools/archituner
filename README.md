@@ -123,7 +123,7 @@ Coding with an agent from a phone or a cloud session means reading results in a 
 
 ## See it on one page
 
-`archituner ARCHITECTURE.md -o archituner.html` writes the whole reading as one self-contained page. Open `archituner.html` in a browser: it opens on the layers stack, with the pair matrix and coverage treemap as the other views and a panel beside them. It reads on a phone.
+`archituner ARCHITECTURE.md -o archituner.html` writes the whole reading as one self-contained page. Open `archituner.html` in a browser: it opens on the layers stack, with the pair matrix and coverage treemap as the other views and a panel beside them. It reads on a phone. Drag the panel's edge to set its width. Once `archituner ARCHITECTURE.md --baseline` has stored a reading, the page offers a `now` / `what changed` toggle; without a stored reading it has none.
 
 ## Every room gets inspected too
 
@@ -276,9 +276,12 @@ cp -R archituner/agents-skills/skills/* ~/.agents/skills/
 - Files your `.gitignore` excludes are never walked, and a file that does not parse is read as having no imports.
 - Files under `ignore` escape the unclaimed-file check.
 - The stack's arrows enter at the band's edge, so a sublayer's entry dock stands before its indented box by one indent step; a future issue moves the docks with the indent.
+- The page panel's width handle sits inside the panel, the box that scrolls: on a panel whose content stands taller than itself and is scrolled, the handle travels with the content, so the width is set from the part of the edge it still covers.
+- The layers stack narrows with the panel only down to the name column's floor: a panel dragged past that covers the number columns again and the drawing scrolls sideways as before.
+- The pair matrix never narrows - its squares are a fixed token and its names sit on one line - so a panel wide enough to leave the matrix no room covers its last columns.
 - A `package_root` with several segments (`src/pkg`, `a/b`) is matched by its last segment: an absolute import such as `from pkg.model import X` resolves, an import by the full dotted path (`from a.b.model import X`) does not, and relative imports reach the package either way.
 - It supervises the floors, what rests on what, and the limits. It does not replace tests or code review.
-- Version 0.2.2. The plan's format may still change.
+- Version 0.2.3. The plan's format may still change.
 
 </details>
 
